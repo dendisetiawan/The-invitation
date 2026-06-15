@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan </title>
+    
+    <!-- Google Fonts untuk font estetik mirip contoh -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome untuk Icon Media Sosial & Maps -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS RESET & VARIABEL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary-color: #aa8c2c; /* Warna Emas Premium */
+            --bg-light: #fcfbf7;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-cursive: 'Alex Brush', cursive;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- 1. COVER HALAMAN DEPAN (SPLASH SCREEN) --- */
+        /* --- 1. COVER HALAMAN DEPAN (SPLASH SCREEN) --- */
+        .cover-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('/image/cover.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 9999;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.2s ease-in-out;
+            text-align: center;
+            padding: 20px;
+        }
+        .cover-overlay.opened {
+            transform: translateY(-100vh);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- LOGIKA ANIMASI UNTUK ELEMEN DI ATAS COVER --- */
+        /* Kita buat base class agar elemen tidak langsung kelihatan sebelum animasi mulai */
+        .cover-title, .cover-names, .cover-to, .guest-name, .btn-open {
+            opacity: 0;
+            animation: munculPelan 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* Atur jeda (delay) masing-masing elemen agar muncul bergantian (Sinematik) */
+        .cover-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            font-weight: 300;
+            animation-delay: 0.3s; /* Muncul pertama * 
+        }
+        .cover-names {
+            font-size: 3.5rem;
+            /* font-family: 'Alex Brush', cursive; */
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            color: #f1e4be;
+            animation-delay: 0.8s; /* Muncul kedua */
+        }
+        .cover-to {
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+            color: #ddd;
+            animation-delay: 1.3s; /* Muncul ketiga */
+        }
+        .guest-name {
+            font-size: 1.3rem;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            animation-delay: 1.6s; /* Muncul keempat */
+        }
+        .btn-open {
+            padding: 14px 32px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation-delay: 2.1s; /* Tombol muncul paling terakhir */
+        }
+        .btn-open:hover {
+            background-color: #bc9c3b;
+            transform: scale(1.05);
+        }
+
+        /* --- SCRIPT ANIMASI UTAMA --- */
+        @keyframes munculPelan {
+            0% {
+                opacity: 0;
+                transform: translateY(20px); /* Efek awal tenggelam di bawah 20px */
+                filter: blur(5px);           /* Efek blur estetik di awal */
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);    /* Naik ke posisi asli */
+                filter: blur(0);             /* Blur hilang tajam sempurna */
+            }
+        }
+        /* --- CONTROLLER AUDIO MELAYANG --- */
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none; /* Muncul setelah cover dibuka */
+        }
+
+        /* --- CONTAINER UTAMA & SECTION --- */
+        .main-container {
+            max-width: 500px; /* Dibuat ramping agar proporsional mirip tampilan mobile/HP */
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            min-height: 100vh;
+        }
+        section {
+            padding: 60px 25px;
+            text-align: center;
+        }
+        .section-title {
+            font-family: var(--font-cursive);
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* --- SECTION 1: WELCOME --- */
+        .welcome-section {
+            background: linear-gradient(to bottom, #fffcf5, #fff);
+        }
+        .welcome-date {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .welcome-names {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .welcome-quote {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-style: italic;
+             
+        }
+
+        /* --- SECTION 2: MEMPELAI PROFIL --- */
+        .profile-card {
+            margin-bottom: 45px;
+        }
+        .mempelai-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .mempelai-name {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .parent-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .btn-instagram {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-instagram:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .ampersand {
+            font-family: var(--font-cursive);
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        /* --- SECTION 3: ACARA & COUNTDOWN --- */
+        .event-section {
+            background-color: #faf8f2;
+        }
+        .event-box {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+        }
+        .event-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .event-details {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background-color: var(--text-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+        .btn-maps:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* COUNTDOWN WIDGET */
+        .countdown-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            width: 75px;
+            padding: 12px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* --- SECTION 4: GALERI FOTO --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- SECTION 5: DIGITAL GIFT / AMPLOP --- */
+        .gift-section {
+            background-color: #fffcf5;
+        }
+        .bank-card {
+            background: white;
+            border: 1px dashed var(--primary-color);
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .bank-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .account-number {
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            margin: 10px 0;
+            display: block;
+        }
+        .btn-copy {
+            padding: 6px 18px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-copy:hover {
+            background-color: #bc9c3b;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 20px;
+            background-color: #222;
+            color: #888;
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        /* --- CSS SPESIAL SAVE THE DATE: GOLDEN SHIMMER EFFECT --- */
+        .btn-save-date {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #fdfbf7 0%, #fffbf0 100%);
+            color: #aa8c2c;
+            border: 2px solid #aa8c2c;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            overflow: hidden; /* Wajib ada untuk memotong efek kilau */
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 4px 15px rgba(170, 140, 44, 0.1);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            margin-top: 30px;
+        }
+
+        /* Elemen Semu untuk Efek Kilatan Cahaya (Shimmer) */
+        .btn-save-date::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right, 
+                rgba(255,255,255,0) 0%, 
+                rgba(212, 175, 55, 0.3) 50%, 
+                rgba(255,255,255,0) 100%
+            );
+            transform: skewX(-25deg); /* Membuat kilatan miring */
+            animation: kilauCahaya 3.5s infinite ease-in-out;
+        }
+
+        /* Efek Interaktif Saat Disentuh / Hover */
+        .btn-save-date:hover {
+            background: linear-gradient(135deg, #aa8c2c 0%, #cbaf51 100%);
+            color: #ffffff;
+            border-color: #cbaf51;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(170, 140, 44, 0.4);
+        }
+
+        /* Mengubah warna ikon kalender jadi putih juga saat di-hover */
+        .btn-save-date:hover i {
+            color: #ffffff;
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Efek Feedback Lembut Saat Tombol Diklik (Active) */
+        .btn-save-date:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(170, 140, 44, 0.2);
+        }
+
+        /* LOGIKA ANIMASI KILAUAN BERJALAN */
+        @keyframes kilauCahaya {
+            0% {
+                left: -150%;
+            }
+            30% {
+                left: 150%;
+            }
+            100% {
+                left: 150%; /* Jeda diam sebelum animasi mengulang lagi */
+            }
+        }
+
+        /* --- STYLE SPESIAL LOVE STORY SECTION --- */
+        .story-section {
+            position: relative;
+            background-color: #fffaf0; /* Warna krem hangat romantis */
+            overflow: hidden;
+            padding: 80px 20px;
+        }
+
+        /* --- ORNAMEN HIASAN BUNGA & LOVE --- */
+        .decor-flower {
+            position: absolute;
+            color: rgba(170, 140, 44, 0.12); /* Warna emas transparan */
+            font-size: 5rem;
+            z-index: 1;
+        }
+        .decor-flower.top-left { top: -10px; left: -20px; transform: rotate(45deg); }
+        .decor-flower.bottom-right { bottom: -10px; right: -20px; transform: rotate(225deg); }
+
+        .decor-love {
+            position: absolute;
+            color: rgba(212, 100, 100, 0.08); /* Warna pink-merah transparan lembut */
+            font-size: 2.5rem;
+            z-index: 1;
+            animation: denyutLove 3s infinite ease-in-out;
+        }
+        .decor-love.love-1 { top: 20%; right: 10%; animation-delay: 0.5s; }
+        .decor-love.love-2 { bottom: 30%; left: 8%; animation-delay: 1.5s; }
+
+        /* --- STRUKTUR TIMELINE LINE --- */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            list-style: none;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        /* Garis vertikal di tengah */
+        .timeline:before {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 30px; /* Di-set ke kiri agar pas di layout mobile HP */
+            width: 2px;
+            content: "";
+            background-color: rgba(170, 140, 44, 0.3); /* Garis emas tipis */
+        }
+
+        /* Kotak Isian Cerita */
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+        }
+        .timeline-item:after {
+            clear: both;
+            content: " ";
+            display: table;
+        }
+
+        /* Kotak Panel Teks */
+        .timeline-item .timeline-panel {
+            position: relative;
+            width: calc(100% - 70px);
+            float: right; /* Melebar ke kanan */
+            background: #ffffff;
+            border: 1px solid rgba(170, 140, 44, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            z-index: 2;
+        }
+        /* Segitiga arah penunjuk kotak cerita */
+        .timeline-item .timeline-panel:before {
+            position: absolute;
+            top: 15px;
+            left: -11px;
+            display: inline-block;
+            border-top: 11px solid transparent;
+            border-right: 11px solid rgba(170, 140, 44, 0.15);
+            border-left: 0 solid rgba(170, 140, 44, 0.15);
+            border-bottom: 11px solid transparent;
+            content: " ";
+        }
+        .timeline-item .timeline-panel:after {
+            position: absolute;
+            top: 16px;
+            left: -10px;
+            display: inline-block;
+            border-top: 10px solid transparent;
+            border-right: 10px solid #ffffff;
+            border-left: 0 solid #ffffff;
+            border-bottom: 10px solid transparent;
+            content: " ";
+        }
+
+        /* Bulatan Ikon Timeline */
+        .timeline-item .timeline-badge {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            color: #fff;
+            background-color: #aa8c2c;
+            border-radius: 50%;
+            z-index: 3;
+            font-size: 0.85rem;
+            box-shadow: 0 0 10px rgba(170, 140, 44, 0.3);
+        }
+
+        /* Gaya teks di dalam cerita */
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .story-date {
+            display: block;
+            font-size: 0.75rem;
+            color: #aa8c2c;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .timeline-body p {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- ANIMASI DENYUT MERAH MUDA UNTUK LOVE --- */
+        @keyframes denyutLove {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.15); opacity: 0.9; filter: drop-shadow(0 0 5px rgba(212,100,100,0.3)); }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+        /* --- STYLE SPESIAL RSVP SECTION --- */
+        .rsvp-section {
+            position: relative;
+            background-color: #ffffff;
+            padding: 80px 25px;
+            overflow: hidden;
+        }
+
+        .rsvp-decor-love {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: rgba(170, 140, 44, 0.08);
+            font-size: 4rem;
+            z-index: 1;
+        }
+
+        .rsvp-form {
+            position: relative;
+            z-index: 2;
+            background: #fffcf5;
+            border: 1px solid rgba(170, 140, 44, 0.2);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(170, 140, 44, 0.05);
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid rgba(170, 140, 44, 0.3);
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #333;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            border-color: #aa8c2c;
+            box-shadow: 0 0 8px rgba(170, 140, 44, 0.2);
+        }
+
+        /* --- BUTTON SUBMIT RSVP PREMIUM --- */
+        .btn-submit-rsvp {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #aa8c2c 0%, #cbaf51 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(170, 140, 44, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit-rsvp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(170, 140, 44, 0.45);
+        }
+
+        .btn-submit-rsvp:active {
+            transform: translateY(0);
+        }
+
+        /* --- STYLE SPESIAL WISHES SECTION --- */
+        .wishes-section {
+            position: relative;
+            background: linear-gradient(to bottom, #ffffff 0%, #fff5f5 100%); /* Gradasi pink bunga sangat lembut */
+            padding: 80px 20px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* --- ORNAMEN FLOWER & LOVE MELAYANG --- */
+        .wishes-decor {
+            position: absolute;
+            color: rgba(212, 100, 100, 0.1); /* Soft pink-red transparan */
+            z-index: 1;
+        }
+        .wishes-decor.flower-l { top: 5%; left: -15px; font-size: 4.5rem; transform: rotate(15deg); }
+        .wishes-decor.flower-r { bottom: 10%; right: -15px; font-size: 4.5rem; transform: rotate(-45deg); color: rgba(170, 140, 44, 0.1); }
+        .wishes-decor.love-float { top: 40%; right: 8%; font-size: 2rem; animation: floatLove 4s infinite ease-in-out; }
+
+        /* --- CONTAINER FORM INPUT --- */
+        .wishes-card-form {
+            position: relative;
+            z-index: 2;
+            background: #ffffff;
+            border: 1px solid rgba(212, 100, 100, 0.15);
+            padding: 25px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(212, 100, 100, 0.04);
+            max-width: 450px;
+            margin: 0 auto 40px auto;
+        }
+
+        .form-group-wishes {
+            margin-bottom: 15px;
+        }
+
+        .form-group-wishes input,
+        .form-group-wishes textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(170, 140, 44, 0.25);
+            border-radius: 12px;
+            background-color: #fffdfb;
+            color: #333;
+            font-size: 0.9rem;
+            outline: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group-wishes input:focus,
+        .form-group-wishes textarea:focus {
+            border-color: #d46464;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(212, 100, 100, 0.15);
+        }
+
+        /* --- TOMBOL KIRIM ROMANTIS --- */
+        .btn-send-wishes {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d46464 0%, #b84a4a 100%); /* Gradasi merah mawar */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(212, 100, 100, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-send-wishes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 100, 100, 0.45);
+        }
+
+        .btn-send-wishes:hover .form-icon {
+            transform: scale(1.2);
+            transition: transform 0.3s ease;
+        }
+
+        /* --- BOX AREA UCAPAN YANG SUDAH MASUK --- */
+        .wishes-display-container {
+            position: relative;
+            z-index: 2;
+            max-width: 450px;
+            margin: 0 auto;
+            max-height: 400px; /* Batasi tinggi kotak ucapan biar gak kepanjangan */
+            overflow-y: auto;  /* Jika ucapan banyak, otomatis bisa di-scroll ke bawah */
+            padding-right: 5px;
+            text-align: left;
+        }
+
+        /* Desain Scrollbar Kotak Ucapan Agar Cantik */
+        .wishes-display-container::-webkit-scrollbar { width: 4px; }
+        .wishes-display-container::-webkit-scrollbar-thumb { background-color: rgba(170, 140, 44, 0.2); border-radius: 10px; }
+
+        /* Item Baris Ucapan */
+        .wish-item {
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            border-left: 3px solid #d46464; /* Garis aksen pink mawar di samping */
+            padding: 16px;
+            border-radius: 0 16px 16px 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+            animation: ucapanMasuk 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .wish-avatar {
+            width: 35px;
+            height: 35px;
+            background-color: #fff0f0;
+            color: #d46464;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            flex-shrink: 0; /* Mencegah lingkaran gepeng */
+        }
+
+        .wish-content h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: #333;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        .wish-content p {
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.5;
+            margin: 0 0 6px 0;
+        }
+
+        .wish-time {
+            font-size: 0.7rem;
+            color: #999;
+            display: block;
+        }
+
+        /* --- LOGIKA ANIMASI KEYFRAMES --- */
+        @keyframes floatLove {
+            0% { transform: translateY(0) scale(1); opacity: 0.4; }
+            50% { transform: translateY(-15px) scale(1.1); opacity: 0.8; }
+            100% { transform: translateY(0) scale(1); opacity: 0.4; }
+        }
+
+        @keyframes ucapanMasuk {
+            0% { opacity: 0; transform: translateY(-15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- STYLE HARAPAN KEHADIRAN PREMIUM --- */
+        /* --- REVISI CSS: WARNA HARMONIS & ELEGAN --- */
+        .expectation-section {
+            position: relative;
+            /* Ganti dari abu-abu menjadi krem hangat premium agar senada dengan section lain */
+            background: linear-gradient(to bottom, #fffdf9 0%, #fffbf2 100%); 
+            padding: 80px 20px;
+            text-align: center;
+            overflow: hidden;
+            border-top: 1px solid rgba(170, 140, 44, 0.1);
+            border-bottom: 1px solid rgba(170, 140, 44, 0.1);
+        }
+
+        .expectation-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 2;
+            padding: 0 40px;
+        }
+
+        /* Teks Harapan Atas (Ubah dari putih ke abu-abu gelap agar kontras di latar krem) */
+        .expectation-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            color: #555555; /* Warna teks gelap yang lembut di mata */
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .expectation-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #aa8c2c; /* Ubah ke warna emas penanda */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* Nama Pengantin Miring Kembar Gaya Emas Mewah */
+        .expectation-names {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 3.5rem;
+            color: #aa8c2c; /* Diubah menjadi emas tua berkelas, bukan putih lagi */
+            font-weight: 400;
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(170, 140, 44, 0.05);
+        }
+
+        /* --- TOMBOL MUSIK BULAT (DISESUAIKAN WARNANYA) --- */
+        .btn-music-toggle {
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1.5px solid rgba(170, 140, 44, 0.3);
+            color: #aa8c2c; /* Ikon warna emas */
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(170, 140, 44, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-music-toggle:hover {
+            background: #aa8c2c;
+            color: #ffffff; /* Balik warna saat di-hover */
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 6px 15px rgba(170, 140, 44, 0.25);
+        }
+
+        /* --- ORNAMEN LENGKUNGAN SHAPE (WARNA DIUBAH BIAR BLEND IN) --- */
+        .wave-decoration {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            z-index: 1;
+        }
+        /* Mengubah fill SVG mengikuti warna background section tetangganya */
+        .wave-decoration.top {
+            top: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C300,60 700,60 1000,0 L1000,100 L0,100 Z' fill='%23fffaf0'/%3E%3C/svg%3E"); /* Warna krem section tetangga */
+            transform: rotate(180deg);
+        }
+        .wave-decoration.bottom {
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C300,40 700,40 1000,0 L1000,100 L0,100 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+        }
+        /* Responsive HP */
+        @media (max-width: 480px) {
+            .expectation-names { font-size: 2.8rem; }
+            .expectation-text { font-size: 0.82rem; line-height: 1.7; }
+            .btn-music-toggle { right: 5px; top: auto; bottom: -20px; transform: none; }
+            .btn-music-toggle:hover { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element Musik Latar Belakang -->
+    <audio id="bg-music" loop>
+        <source src="./musik/cut.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Tombol Musik Melayang -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <i class="fas fa-music" id="musicIcon"></i>
+    </div>
+
+    <!-- 1. COVER SCREEN OVERLAY -->
+    <div class="cover-overlay" id="coverScreen">
+        <p class="cover-title">The Wedding of</p>
+        <h1 class="cover-names">Rizal & Ita</h1>
+        
+        <p class="cover-to">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <div class="guest-name" id="guestName">Nama Tamu Undangan</div>
+        
+        <button class="btn-open" onclick="bukaUndangan()">Buka Undangan</button>
+    </div>
+
+    <!-- CONTAINER CORE UTAMA (MOBILE FRIENDLY MODE) -->
+    <div class="main-container">
+        
+        <!-- SECTION 1: WELCOME -->
+        <section class="welcome-section">
+            <p class="cover-title">The Wedding of</p>
+            <h2 class="welcome-names">Rizal & Ita</h2>
+             <p class="welcome-quote">
+                "Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami merangkaikan kasih suci dalam ikatan pernikahan."
+            </p>
+
+            <div class="countdown-container">
+                <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Hari</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Jam</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Menit</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Detik</span></div>
+            </div>           
+ <p class="countdown-container">
+                    <b>Minggu, 05 Juli 2026</b>
+                              </p>
+           <button type="button" 
+                    class="btn-save-date" 
+                    onclick="window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Rizal+%26+Ita&dates=20260705T090000Z/20260705T160000Z&details=Maha+Suci+Allah+yang+telah+menciptakan+makhluk-Nya+berpasang-pasangan.+Ya+Allah,+perkenankanlah+kami+merangkaikan+kasih+suci+dalam+pernikahan+kami.&location=Lokasi+Pernikahan', '_blank')">
+                <i class="far fa-calendar-plus"></i> Save The Date
+            </button>
+        </section>
+        <!-- SECTION 2: PROFIL MEMPELAI -->
+        <section>
+            <h2 class="section-title">Mempelai</h2>
+            <p class="section-subtitle">Kami yang Berbahagia</p>
+
+            <!-- Profil Pria -->
+            <div class="profile-card">
+                <img src="/image/1.png" alt="Mempelai Pria" class="mempelai-img">
+                <h3 class="mempelai-name">Rizal Fadillah</h3>
+                <p class="parent-info">Putra pertama dari <br> <b>Bapak izal</b> & <b>Ibu izal</b></p>
+                <a href="https://instagram.com" target="_blank" class="btn-instagram">
+                    <i class="fab fa-instagram"></i> @izul_instagram
+                </a>
+            </div>
+
+            <div class="ampersand">&</div>
+
+            <!-- Profil Wanita -->
+            <div class="profile-card">
+                <img src="/image/11.png" alt="Mempelai Wanita" class="mempelai-img">
+                <h3 class="mempelai-name">
+                    Ita
+                </h3>
+                <p class="parent-info">Putri kedua dari <br> <b>Bapak ita</b> & <b>Ibu ita</b></p>
+                <a href="https://instagram.com" target="_blank" class="btn-instagram">
+                    <i class="fab fa-instagram"></i> @itaa_instagram
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DETAIL ACARA & COUNTDOWN -->
+        <section class="event-section">
+            <h2 class="section-title">Acara</h2>
+            <p class="section-subtitle">Waktu dan Lokasi</p>
+
+            <!-- Box Akad -->
+            <div class="event-box">
+                <h3 class="event-title">Akad Nikah & Resepsi</h3>
+                <p class="event-details">
+                    <b>Minggu, 05 Juli 2026</b><br>
+                    Pukul 09.00 - 10.30 WIB<br><br>
+                    <b>Rumah Mempelai Wanita</b><br>
+                    Jl.Kopo indah
+                </p>
+                <a href="https://maps.google.com" target="_blank" class="btn-maps">
+                    <i class="fas fa-map-marker-alt"></i> Lihat Lokasi Maps
+                </a>
+            </div>
+<!-- SECTION 3.5: LOVE STORY SECTION -->
+        <section class="story-section">
+            <!-- Ornamen Dekorasi Bunga & Love Melayang di Latar Belakang -->
+            <div class="decor-flower top-left"><i class="fas fa-spa"></i></div>
+            <div class="decor-flower bottom-right"><i class="fas fa-spa"></i></div>
+            <div class="decor-love love-1"><i class="fas fa-heart"></i></div>
+            <div class="decor-love love-2"><i class="fas fa-heart"></i></div>
+
+            <h2 class="section-title">Our Love Story</h2>
+            <p class="section-subtitle">Kisah Perjalanan Cinta Kami</p>
+
+            <div class="timeline">
+                <!-- Cerita 1: Pertama Ketemu -->
+                <div class="timeline-item">
+                    <div class="timeline-badge">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading">
+                            <h4 class="story-title">Pertama Bertemu</h4>
+                            <span class="story-date">12 Maret 2024</span>
+                        </div>
+                        <div class="timeline-body">
+                            <p>Tuhan mempertemukan kami dalam sebuah acara seminar kampus. Berawal dari pandangan pertama yang tak sengaja, obrolan singkat hari itu ternyata menjadi awal dari segalanya.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cerita 2: Menjalin Hubungan -->
+                <div class="timeline-item inverted">
+                    <div class="timeline-badge">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading">
+                            <h4 class="story-title">Menjalin Komitmen</h4>
+                            <span class="story-date">05 Juli 2024</span>
+                        </div>
+                        <div class="timeline-body">
+                            <p>Setelah melewati masa perkenalan dan merasa adanya kecocokan serta visi yang sama, kami memutuskan untuk berkomitmen saling menjaga hati satu sama lain.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cerita 3: Lamaran -->
+                <div class="timeline-item">
+                    <div class="timeline-badge">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading">
+                            <h4 class="story-title">Hari Lamaran (Khitbah)</h4>
+                            <span class="story-date">11 Januari 2026</span>
+                        </div>
+                        <div class="timeline-body">
+                            <p>Di hadapan kedua keluarga besar, kami mengikat janji suci secara resmi. Langkah awal yang penuh haru dan bahagia menuju ikatan pernikahan yang sah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            <!-- Box Resepsi
+            <div class="event-box">
+                <h3 class="event-title">Resepsi</h3>
+                <p class="event-details">
+                    <b>Sabtu, 17 Oktober 2026</b><br>
+                    Pukul 11.00 - 16.00 WIB<br><br>
+                    <b>Gedung Serbaguna Mulia</b><br>
+                    Jl. Kenangan Manis No. 15, Pusat Kota
+                </p>
+                <a href="https://maps.google.com" target="_blank" class="btn-maps">
+                    <i class="fas fa-map-marker-alt"></i> Lihat Lokasi Maps
+                </a>
+            </div> -->
+
+        </section>
+
+        <!-- SECTION 4: GALERI FOTO -->
+        <section>
+            <h2 class="section-title">Galeri</h2>
+            <p class="section-subtitle">Momen Bahagia Kami</p>
+            
+            <div class="gallery-grid">
+                <img src="/image/cover.png" alt="Foto 1" class="gallery-item">
+                <img src="/image/2.png" alt="Foto 2" class="gallery-item">
+                <img src="/image/3.png" alt="Foto 3" class="gallery-item">
+                <img src="/image/4.png" alt="Foto 4" class="gallery-item">
+            </div>
+        </section>
+
+        <!-- SECTION 5: DIGITAL GIFT (AMPLOP) -->
+        <section class="gift-section">
+            <h2 class="section-title">Digital Gift</h2>
+            <p class="section-subtitle">Amplop Digital</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih, dapat mengirimkan melalui rekening di bawah ini:</p>
+
+            <div class="bank-card">
+                <p class="bank-name">BANK CENTRAL ASIA (BCA)</p>
+                <p style="font-size: 0.85rem; color: #777;">a.n. Romeo Montague</p>
+                <span class="account-number" id="norek1">1234567890</span>
+                <button class="btn-copy" onclick="copyToClipboard('norek1')">Salin No. Rekening</button>
+            </div>
+        </section>
+
+        <section class="rsvp-section">
+            <div class="rsvp-decor-love"><i class="fas fa-envelope-open-text"></i></div>
+
+            <h2 class="section-title">Konfirmasi Kehadiran</h2>
+            <p class="section-subtitle">RSVP Pernikahan</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px;">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+            </p>
+
+            <form id="rsvpForm" class="rsvp-form" onsubmit="kirimRSVP(event)">
+                <div class="form-group">
+                    <label for="rsvpName">Nama Lengkap</label>
+                    <input type="text" id="rsvpName" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rsvpStatus">Apakah Anda akan Hadir?</label>
+                    <select id="rsvpStatus" onchange="toggleJumlahTamu()" required>
+                        <option value="" disabled selected>-- Pilih Konfirmasi --</option>
+                        <option value="Hadir">Ya, Saya Akan Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="jumlahTamuGroup" style="display: none;">
+                    <label for="rsvpJumlah">Jumlah Orang (Termasuk Anda)</label>
+                    <select id="rsvpJumlah">
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit-rsvp">
+                    <i class="fas fa-paper-plane"></i> Kirim Konfirmasi
+                </button>
+            </form>
+        </section>
+
+        <!-- SECTION 5.7: DOA & UCAPAN SELAMAT (WISHES) -->
+        <section class="wishes-section">
+            <!-- Ornaments Romantis Latar Belakang -->
+            <div class="wishes-decor flower-l"><i class="fas fa-seedling"></i></div>
+            <div class="wishes-decor flower-r"><i class="fas fa-leaf"></i></div>
+            <div class="wishes-decor love-float"><i class="fas fa-heart"></i></div>
+
+            <h2 class="section-title">Ucapan & Doa Restu</h2>
+            <p class="section-subtitle">Groom & Bride Book</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 30px; padding: 0 10px;">
+                Berikan doa restu dan ucapan selamat tulus Anda kepada kedua mempelai yang sedang berbahagia.
+            </p>
+
+            <!-- FORM KIRIM UCAPAN -->
+            <div class="wishes-card-form">
+                <form id="wishesForm" onsubmit="tambahUcapan(event)">
+                    <div class="form-group-wishes">
+                        <input type="text" id="wishesName" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group-wishes">
+                        <textarea id="wishesText" rows="4" placeholder="Tuliskan doa dan ucapan selamat Anda di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-send-wishes">
+                        <i class="form-icon fas fa-heart"></i> Kirim Ucapan
+                    </button>
+                </form>
+            </div>
+
+            <!-- AREA TAMPILAN DAFTAR UCAPAN TAMU (COMMENT BOX) -->
+            <div class="wishes-display-container" id="wishesDisplay">
+                <!-- Ucapan Default 1 -->
+                <div class="wish-item">
+                    <div class="wish-avatar"><i class="fas fa-user-heart"></i></div>
+                    <div class="wish-content">
+                        <h5>Ahmad & Keluarga</h5>
+                        <p>"Selamat menempuh hidup baru Rizal dan Ita! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Diberikan keturunan yang saleh dan salehah, serta langgeng hingga jannah. Amin ya rabbal alamin."</p>
+                        <span class="wish-time"><i class="far fa-clock"></i> Baru saja</span>
+                    </div>
+                </div>
+
+                <!-- Ucapan Default 2 -->
+                <div class="wish-item">
+                    <div class="wish-avatar"><i class="fas fa-user-heart"></i></div>
+                    <div class="wish-content">
+                        <h5>Siti Sarah</h5>
+                        <p>"Happy Wedding Ita tersayang! Terharu banget akhirnya hari bahagia ini tiba. Maaf belum bisa hadir langsung karena masih di luar kota, tapi doa terbaik selalu mengalir buat kalian berdua ya! Berbahagia selalu!"</p>
+                        <span class="wish-time"><i class="far fa-clock"></i> 2 jam yang lalu</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION HARAPAN KEHADIRAN (SESUAI IMAGE_926669.PNG) -->
+        <section class="expectation-section">
+            <div class="expectation-container">
+                
+                <!-- Teks Harapan Kehadiran Sesuai Gambar -->
+                <p class="expectation-text">
+                    Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan do'a restu kepada kedua mempelai.
+                </p>
+                
+                <p class="expectation-sub">The Wedding of</p>
+                
+                <!-- Nama Pengantin Bergaya Serif Miring Premium -->
+                <h2 class="expectation-names">Rizal & Ita</h2>
+
+                <!-- Tombol Musik Bulat Interaktif (Kanan Gambar) -->
+                <button type="button" class="btn-music-toggle" onclick="toggleMusic()">
+                    <i class="fas fa-pause" id="musicIcon"></i>
+                </button>
+
+            </div>
+            
+            <!-- Elemen Dekorasi Ombak/Lengkung (Wave) Atas & Bawah Sesuai Gambar -->
+            <div class="wave-decoration top"></div>
+            <div class="wave-decoration bottom"></div>
+        </section>
+         <!-- SECTION 3: DETAIL ACARA & COUNTDOWN (UPDATED WITH INTERACTIVE MAPS)
+        <section class="event-section">
+            <h2 class="section-title">Acara</h2>
+            <p class="section-subtitle">Waktu dan Lokasi</p>
+
+            Box Akad
+            <div class="event-box">
+                <h3 class="event-title">Akad Nikah</h3>
+                <p class="event-details">
+                    <b>Sabtu, 17 Oktober 2026</b><br>
+                    Pukul 09.00 - 10.30 WIB<br><br>
+                    <b>Masjid Raya Indah</b><br>
+                    Jl. Kenangan Manis No. 12, Pusat Kota
+                </p>
+                 -->
+                <!-- MAPS INTERAKTIF AKAD (iFrame)
+                <div style="width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8359339845643!2d107.6105315!3d-6.9100488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e630d8dbf43d%3A0x633534b07fb8d35e!2sMasjid%20Raya%20Bandung!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <a href="https://maps.google.com" target="_blank" class="btn-maps">
+                    <i class="fas fa-map-marker-alt"></i> Buka via Aplikasi Maps
+                </a>
+            </div> -->
+
+            <!-- Box Resepsi
+            <div class="event-box">
+                <h3 class="event-title">Resepsi</h3>
+                <p class="event-details">
+                    <b>Sabtu, 17 Oktober 2026</b><br>
+                    Pukul 11.00 - 16.00 WIB<br><br>
+                    <b>Gedung Serbaguna Mulia</b><br>
+                    Jl. Kenangan Manis No. 15, Pusat Kota
+                </p>
+
+                <!-- MAPS INTERAKTIF RESEPSI (iFrame) -->
+                <!-- <div style="width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 20px; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8359339845643!2d107.6105315!3d-6.9100488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e630d8dbf43d%3A0x633534b07fb8d35e!2sMasjid%20Raya%20Bandung!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div> --> -->
+
+                <!-- <a href="https://maps.google.com" target="_blank" class="btn-maps">
+                    <i class="fas fa-map-marker-alt"></i> Buka via Aplikasi Maps
+                </a>
+            </div> -->
+
+            <!-- Widget Hitung Mundur -->
+         
+        </section>
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2026 Rizal & Ita Wedding. All Rights Reserved.</p>
+            <p style="margin-top: 5px; color: #555; font-size: 0.65rem;">Create By TheInvitation</p>
+        </footer>
+
+    </div>
+
+    <!-- --- CORE JAVASCRIPT LOGIC --- -->
+    <script>
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        // 1. Ambil Nama Tamu dari Parameter URL Otomatis (Contoh: webundangan.com/?to=Budi)
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const namaTamu = urlParams.get('to');
+            if (namaTamu) {
+                document.getElementById('guestName').innerText = namaTamu;
+            }
+        };
+
+        // 2. Fungsi Tombol Buka Undangan
+        function bukaUndangan() {
+            document.getElementById('coverScreen').classList.add('opened');
+            musicBtn.style.display = 'flex'; // Tampilkan tombol musik melayang
+            
+            // Putar audio otomatis
+            music.play().then(() => {
+                isPlaying = true;
+            }).catch(err => {
+                console.log("Browser memblokir autoplay sebelum ada interaksi penuh.");
+            });
+        }
+
+        // 3. Fungsi Hidupkan / Matikan Musik Manual
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.className = "fas fa-volume-mute";
+            } else {
+                music.play();
+                musicIcon.className = "fas fa-music";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 4. Fungsi Salin Nomor Rekening Otomatis
+        function copyToClipboard(elementId) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Nomor rekening berhasil disalin!");
+            }).catch(err => {
+                alert("Gagal menyalin text.");
+            });
+        }
+
+        // 5. LOGIKA COUNTDOWN TIMER (Silakan sesuaikan tanggal acaranya di sini)
+        const targetDate = new Date("2026-10-17 09:00:00").getTime();
+
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+            }
+        }, 1000);
+
+        // Fungsi simulasi menambahkan ucapan secara real-time di web
+        function tambahUcapan(event) {
+            event.preventDefault(); // Mencegah halaman reload
+
+            const inputNama = document.getElementById("wishesName");
+            const inputTeks = document.getElementById("wishesText");
+            const containerDisplay = document.getElementById("wishesDisplay");
+
+            if (inputNama.value.trim() === "" || inputTeks.value.trim() === "") return;
+
+            // Buat elemen div baru untuk ucapan
+            const ucapanBaru = document.createElement("div");
+            ucapanBaru.className = "wish-item";
+
+            // Rancang isi layout HTML di dalam ucapan baru
+            ucapanBaru.innerHTML = `
+                <div class="wish-avatar"><i class="fas fa-user-heart"></i></div>
+                <div class="wish-content">
+                    <h5>${escapeHTML(inputNama.value)}</h5>
+                    <p>"${escapeHTML(inputTeks.value)}"</p>
+                    <span class="wish-time"><i class="far fa-clock"></i> Baru saja</span>
+                </div>
+            `;
+
+            // Masukkan ke urutan paling atas di dalam container ucapan
+            containerDisplay.insertBefore(ucapanBaru, containerDisplay.firstChild);
+
+            // Reset (kosongkan kembali) form isian setelah berhasil terkirim
+            inputNama.value = "";
+            inputTeks.value = "";
+
+            // Efek auto-scroll smooth ke arah ucapan baru
+            containerDisplay.scrollTop = 0;
+        }
+
+        // Fungsi pengaman sederhana untuk mencegah injeksi script nakal (XSS) dari input teks
+        function escapeHTML(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+   
+</body>
+</html>
