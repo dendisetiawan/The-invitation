@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Pernikahan </title>
+    <title>Rijal & Puspitasari</title>
     
     <!-- Google Fonts untuk font estetik mirip contoh -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -997,7 +997,7 @@
     <!-- 1. COVER SCREEN OVERLAY -->
     <div class="cover-overlay" id="coverScreen">
         <p class="cover-title">The Wedding of</p>
-        <h1 class="cover-names">Rizal & Ita</h1>
+        <h1 class="cover-names">Rijal & Puspitasari</h1>
         
         <p class="cover-to">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
         <div class="guest-name" id="guestName">Nama Tamu Undangan</div>
@@ -1011,7 +1011,7 @@
         <!-- SECTION 1: WELCOME -->
         <section class="welcome-section">
             <p class="cover-title">The Wedding of</p>
-            <h2 class="welcome-names">Rizal & Ita</h2>
+            <h2 class="welcome-names">Rijal & Puspitasari</h2>
              <p class="welcome-quote">
                 "Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami merangkaikan kasih suci dalam ikatan pernikahan."
             </p>
@@ -1039,10 +1039,10 @@
             <!-- Profil Pria -->
             <div class="profile-card">
                 <img src="/image/1.png" alt="Mempelai Pria" class="mempelai-img">
-                <h3 class="mempelai-name">Rizal Fadillah</h3>
-                <p class="parent-info">Putra pertama dari <br> <b>Bapak izal</b> & <b>Ibu izal</b></p>
+                <h3 class="mempelai-name">Rijal Fadilah</h3>
+                <p class="parent-info">Putra Ketiga dari <br> <b>Bapak Aso Friatna</b> & <b>Ibu Dedeh</b></p>
                 <a href="https://instagram.com" target="_blank" class="btn-instagram">
-                    <i class="fab fa-instagram"></i> @izul_instagram
+                    <i class="fab fa-instagram"></i> @izul_
                 </a>
             </div>
 
@@ -1052,11 +1052,13 @@
             <div class="profile-card">
                 <img src="/image/11.png" alt="Mempelai Wanita" class="mempelai-img">
                 <h3 class="mempelai-name">
-                    Ita
+                    Puspitasari
+
                 </h3>
-                <p class="parent-info">Putri kedua dari <br> <b>Bapak ita</b> & <b>Ibu ita</b></p>
+                <p class="parent-info">Putri ke Lima dari <br> <b>Bapak Saepudin/ Aep</b> & <b>Ibu Epi (almh)
+</b></p>
                 <a href="https://instagram.com" target="_blank" class="btn-instagram">
-                    <i class="fab fa-instagram"></i> @itaa_instagram
+                    <i class="fab fa-instagram"></i> @itaa_
                 </a>
             </div>
         </section>
@@ -1071,11 +1073,11 @@
                 <h3 class="event-title">Akad Nikah & Resepsi</h3>
                 <p class="event-details">
                     <b>Minggu, 05 Juli 2026</b><br>
-                    Pukul 09.00 - 10.30 WIB<br><br>
+                    Pukul 07.30 WIB Sd Selesai<br><br>
                     <b>Rumah Mempelai Wanita</b><br>
-                    Jl.Kopo indah
+                  Jl.cibolerang Gang Abdul rahman Rt 04 Rw 07
                 </p>
-                <a href="https://maps.google.com" target="_blank" class="btn-maps">
+                <a href="https://maps.app.goo.gl/uL9s86WQ37bpWTYs6" target="_blank" class="btn-maps">
                     <i class="fas fa-map-marker-alt"></i> Lihat Lokasi Maps
                 </a>
             </div>
@@ -1183,45 +1185,50 @@
             </div>
         </section>
 
-        <section class="rsvp-section">
-            <div class="rsvp-decor-love"><i class="fas fa-envelope-open-text"></i></div>
+        <!-- ==================== SECTION RSVP / KEHADIRAN ==================== -->
+    <section class="rsvp-section" style="background-color: #ffffff; padding: 60px 25px; text-align: center;">
+        <div class="rsvp-decor-love" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;">
+            <i class="fas fa-envelope-open-text"></i>
+        </div>
 
-            <h2 class="section-title">Konfirmasi Kehadiran</h2>
-            <p class="section-subtitle">RSVP Pernikahan</p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px;">
-                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
-            </p>
+        <h2 class="section-title">Konfirmasi Kehadiran</h2>
+        <p class="section-subtitle">RSVP Pernikahan</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; max-width: 400px; margin: 0 auto 30px auto;">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+        </p>
 
-            <form id="rsvpForm" class="rsvp-form" onsubmit="kirimRSVP(event)">
-                <div class="form-group">
-                    <label for="rsvpName">Nama Lengkap</label>
-                    <input type="text" id="rsvpName" placeholder="Masukkan nama Anda" required>
-                </div>
+        <!-- Tambahan Inline Styles untuk merapikan Form Group agar rapi di Mobile -->
+        <form id="rsvpForm" class="rsvp-form" onsubmit="kirimRSVP(event)" style="max-width: 400px; margin: 0 auto; text-align: left;">
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="rsvpName" style="font-size: 0.85rem; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 6px;">Nama Lengkap</label>
+                <input type="text" id="rsvpName" placeholder="Masukkan nama Anda" required style="width: 100%; padding: 12px; border: 1px solid #e2dbcd; border-radius: 8px; font-family: var(--font-sans); font-size: 0.9rem; background-color: #fdfcf9; outline: none; transition: border-color 0.3s;">
+            </div>
 
-                <div class="form-group">
-                    <label for="rsvpStatus">Apakah Anda akan Hadir?</label>
-                    <select id="rsvpStatus" onchange="toggleJumlahTamu()" required>
-                        <option value="" disabled selected>-- Pilih Konfirmasi --</option>
-                        <option value="Hadir">Ya, Saya Akan Hadir</option>
-                        <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
-                    </select>
-                </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="rsvpStatus" style="font-size: 0.85rem; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 6px;">Apakah Anda akan Hadir?</label>
+                <select id="rsvpStatus" onchange="toggleJumlahTamu()" required style="width: 100%; padding: 12px; border: 1px solid #e2dbcd; border-radius: 8px; font-family: var(--font-sans); font-size: 0.9rem; background-color: #fdfcf9; outline: none; cursor: pointer;">
+                    <option value="" disabled selected>-- Pilih Konfirmasi --</option>
+                    <option value="Hadir">Ya, Saya Akan Hadir</option>
+                    <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
+                </select>
+            </div>
 
-                <div class="form-group" id="jumlahTamuGroup" style="display: none;">
-                    <label for="rsvpJumlah">Jumlah Orang (Termasuk Anda)</label>
-                    <select id="rsvpJumlah">
-                        <option value="1">1 Orang</option>
-                        <option value="2">2 Orang</option>
-                        <option value="3">3 Orang</option>
-                    </select>
-                </div>
+            <!-- Bagian ini akan otomatis muncul/sembunyi diatur oleh JavaScript -->
+            <div class="form-group" id="jumlahTamuGroup" style="display: none; margin-bottom: 25px;">
+                <label for="rsvpJumlah" style="font-size: 0.85rem; font-weight: 500; color: var(--text-dark); display: block; margin-bottom: 6px;">Jumlah Orang (Termasuk Anda)</label>
+                <select id="rsvpJumlah" style="width: 100%; padding: 12px; border: 1px solid #e2dbcd; border-radius: 8px; font-family: var(--font-sans); font-size: 0.9rem; background-color: #fdfcf9; outline: none; cursor: pointer;">
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                    <option value="3">3 Orang</option>
+                </select>
+            </div>
 
-                <button type="submit" class="btn-submit-rsvp">
-                    <i class="fas fa-paper-plane"></i> Kirim Konfirmasi
-                </button>
-            </form>
-        </section>
-
+            <button type="submit" class="btn-submit-rsvp" style="width: 100%; padding: 14px; background-color: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: 600; font-size: 0.95rem; cursor: pointer; box-shadow: 0 4px 15px rgba(170, 140, 44, 0.2); transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px;">
+                <i class="fab fa-whatsapp" style="font-size: 1.1rem;"></i> Kirim Konfirmasi 
+            </button>
+        </form>
+    </section>
         <!-- SECTION 5.7: DOA & UCAPAN SELAMAT (WISHES) -->
         <section class="wishes-section">
             <!-- Ornaments Romantis Latar Belakang -->
@@ -1236,44 +1243,30 @@
             </p>
 
             <!-- FORM KIRIM UCAPAN -->
-            <div class="wishes-card-form">
+          <section class="wishes-section" style="padding: 60px 25px; background-color: #faf8f2; text-align: center;">
+            <h2 class="section-title" style="font-family: var(--font-serif); color: var(--primary-color);">Doa & Ucapan</h2>
+            <p class="section-subtitle" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px;">Berikan doa restu Anda kepada kedua mempelai</p>
+
+            <div class="wishes-card-form" style="max-width: 400px; margin: 0 auto 40px auto; text-align: left;">
                 <form id="wishesForm" onsubmit="tambahUcapan(event)">
-                    <div class="form-group-wishes">
-                        <input type="text" id="wishesName" placeholder="Nama Anda" required>
+                    <div class="form-group-wishes" style="margin-bottom: 15px;">
+                        <input type="text" id="wishesName" placeholder="Nama Anda" required style="width: 100%; padding: 12px; border: 1px solid #e2dbcd; border-radius: 8px; font-family: var(--font-sans); font-size: 0.9rem;">
                     </div>
-                    <div class="form-group-wishes">
-                        <textarea id="wishesText" rows="4" placeholder="Tuliskan doa dan ucapan selamat Anda di sini..." required></textarea>
+                    <div class="form-group-wishes" style="margin-bottom: 15px;">
+                        <textarea id="wishesText" rows="4" placeholder="Tuliskan doa dan ucapan selamat Anda di sini..." required style="width: 100%; padding: 12px; border: 1px solid #e2dbcd; border-radius: 8px; font-family: var(--font-sans); font-size: 0.9rem; resize: none;"></textarea>
                     </div>
-                    <button type="submit" class="btn-send-wishes">
+                    <button type="submit" class="btn-send-wishes" style="width: 100%; padding: 14px; background-color: var(--primary-color); color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(170, 140, 44, 0.2); display: flex; justify-content: center; align-items: center; gap: 10px;">
                         <i class="form-icon fas fa-heart"></i> Kirim Ucapan
                     </button>
                 </form>
             </div>
 
-            <!-- AREA TAMPILAN DAFTAR UCAPAN TAMU (COMMENT BOX) -->
-            <div class="wishes-display-container" id="wishesDisplay">
-                <!-- Ucapan Default 1 -->
-                <div class="wish-item">
-                    <div class="wish-avatar"><i class="fas fa-user-heart"></i></div>
-                    <div class="wish-content">
-                        <h5>Ahmad & Keluarga</h5>
-                        <p>"Selamat menempuh hidup baru Rizal dan Ita! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Diberikan keturunan yang saleh dan salehah, serta langgeng hingga jannah. Amin ya rabbal alamin."</p>
-                        <span class="wish-time"><i class="far fa-clock"></i> Baru saja</span>
-                    </div>
-                </div>
-
-                <!-- Ucapan Default 2 -->
-                <div class="wish-item">
-                    <div class="wish-avatar"><i class="fas fa-user-heart"></i></div>
-                    <div class="wish-content">
-                        <h5>Siti Sarah</h5>
-                        <p>"Happy Wedding Ita tersayang! Terharu banget akhirnya hari bahagia ini tiba. Maaf belum bisa hadir langsung karena masih di luar kota, tapi doa terbaik selalu mengalir buat kalian berdua ya! Berbahagia selalu!"</p>
-                        <span class="wish-time"><i class="far fa-clock"></i> 2 jam yang lalu</span>
-                    </div>
+            <div class="wishes-display-container" id="wishesDisplay" style="max-width: 400px; margin: 0 auto; text-align: left; max-height: 400px; overflow-y: auto; padding-right: 5px;">
+                <div id="emptyWishMessage" style="text-align: center; color: #999; font-size: 0.85rem; padding: 20px; font-style: italic;">
+                    Belum ada ucapan. Jadilah yang pertama memberikan doa restu!
                 </div>
             </div>
-        </section>
-        <!-- SECTION HARAPAN KEHADIRAN (SESUAI IMAGE_926669.PNG) -->
+        </section>        <!-- SECTION HARAPAN KEHADIRAN (SESUAI IMAGE_926669.PNG) -->
         <section class="expectation-section">
             <div class="expectation-container">
                 
@@ -1285,7 +1278,7 @@
                 <p class="expectation-sub">The Wedding of</p>
                 
                 <!-- Nama Pengantin Bergaya Serif Miring Premium -->
-                <h2 class="expectation-names">Rizal & Ita</h2>
+                <h2 class="expectation-names">Rijal & Puspitasari</h2>
 
                 <!-- Tombol Musik Bulat Interaktif (Kanan Gambar) -->
                 <button type="button" class="btn-music-toggle" onclick="toggleMusic()">
@@ -1364,7 +1357,7 @@
         </section>
         <!-- FOOTER -->
         <footer>
-            <p>&copy; 2026 Rizal & Ita Wedding. All Rights Reserved.</p>
+            <p>&copy; 2026 Rijal & Puspitasari Wedding. All Rights Reserved.</p>
             <p style="margin-top: 5px; color: #555; font-size: 0.65rem;">Create By TheInvitation</p>
         </footer>
 
@@ -1422,7 +1415,7 @@
         }
 
         // 5. LOGIKA COUNTDOWN TIMER (Silakan sesuaikan tanggal acaranya di sini)
-        const targetDate = new Date("2026-10-17 09:00:00").getTime();
+        const targetDate = new Date("2026-07-05 07:30:00").getTime();
 
         const updateCountdown = setInterval(function() {
             const now = new Date().getTime();
@@ -1491,7 +1484,145 @@
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
         }
-    </script>
-   
+        // === LOGIKA KIRIM DATA RSVP KE WHATSAPP ===
+function kirimRSVP(event) {
+    event.preventDefault(); // Mencegah halaman reload saat form di-submit
+
+    // Nomor WhatsApp tujuan sudah disesuaikan secara valid
+    const nomorWhatsAppTujuan = "6283877200433"; 
+
+    const nama = document.getElementById('rsvpName').value;
+    const status = document.getElementById('rsvpStatus').value;
+    const jumlah = document.getElementById('rsvpJumlah').value;
+
+    // Merakit teks pesan otomatis agar rapi saat masuk ke chat WhatsApp
+    let pesan = `*KONFIRMASI KEHADIRAN (RSVP)*%0A`;
+    pesan += `Undangan Pernikahan: *Oleh & Agnes*%0A%0A`;
+    pesan += `• *Nama:* ${nama}%0A`;
+    pesan += `• *Konfirmasi Kehadiran:* ${status === 'Hadir' ? '✅ Akan Hadir' : '❌ Tidak Bisa Hadir'}%0A`;
+    
+    if (status === 'Hadir') {
+        pesan += `• *Jumlah Pax:* ${jumlah} Orang%0A`;
+    }
+    
+    pesan += `%0A Terima kasih.`;
+
+    // Eksekusi membuka aplikasi WhatsApp (di HP) atau WhatsApp Web (di Laptop)
+    const urlWhatsApp = `https://api.whatsapp.com/send?phone=${nomorWhatsAppTujuan}&text=${pesan}`;
+    window.open(urlWhatsApp, '_blank');
+}
+
+// === LOGIKA AUTO-FILL NAMA DI FORM UCAPAN ===
+        // === LOGIKA AUTO-FILL NAMA TAMU DARI URL ===
+        const urlParams = new URLSearchParams(window.location.search);
+        const kpd = urlParams.get('to');
+        const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbw0gVvM1kCJk7hUyfRQeaTd39mOSgPhwsofjAlCHHxQuUMRq81O_QTetKIQNNCiW7NmmQ/exec";
+
+        // === 2. JALANKAN LOGIKA SAAT HALAMAN SELESAI DIMUAT ===
+        document.addEventListener("DOMContentLoaded", function() {
+            // Ambil data ucapan yang sudah tersimpan di Google Sheets
+            muatUcapanDariSheets();
+
+            // Logika Auto-Fill Nama Tamu dari URL Parameter (?to=...)
+            if (kpd) {
+                // Mengisi otomatis nama di cover depan (jika elemennya ada)
+                const guestNameEl = document.getElementById('guestName');
+                if (guestNameEl) guestNameEl.innerText = kpd;
+                
+                // Mengisi otomatis nama di form input ucapan
+                const wishesNameEl = document.getElementById('wishesName');
+                if (wishesNameEl) wishesNameEl.value = kpd;
+            }
+        });
+
+        // === 3. FUNGSI MENGAMBIL DATA DARI GOOGLE SHEETS ===
+        function muatUcapanDariSheets() {
+            const wishesDisplay = document.getElementById('wishesDisplay');
+            if (!wishesDisplay) return;
+            
+            fetch(URL_GOOGLE_SCRIPT)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        wishesDisplay.innerHTML = ''; // Bersihkan pesan "Belum ada ucapan"
+                        
+                        // Urutkan dari yang paling baru (data terbawah di sheets ditaruh paling atas di web)
+                        data.reverse().forEach(wish => {
+                            wishesDisplay.innerHTML += rakitKomponenUcapan(wish.nama, wish.ucapan, wish.waktu);
+                        });
+                    }
+                })
+                .catch(error => console.error("Gagal memuat ucapan dari Google Sheets:", error));
+        }
+
+        // === 4. FUNGSI MENGIRIM DATA KE GOOGLE SHEETS ===
+        function tambahUcapan(event) {
+            event.preventDefault(); // Cegah halaman reload saat submit
+            
+            const namaInput = document.getElementById('wishesName').value;
+            const teksInput = document.getElementById('wishesText').value;
+            const btnKirim = document.querySelector('.btn-send-wishes');
+
+            if (!namaInput || !teksInput) return;
+
+            // Ubah tombol jadi loading spinner agar tidak terjadi double input
+            if (btnKirim) {
+                btnKirim.disabled = true;
+                btnKirim.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            }
+
+            const paketData = {
+                nama: namaInput,
+                ucapan: teksInput
+            };
+
+            // Kirim data ke database Google Sheets
+            fetch(URL_GOOGLE_SCRIPT, {
+                method: "POST",
+                body: JSON.stringify(paketData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.status === "success") {
+                    alert("Terima kasih atas doa dan ucapannya!");
+                    
+                    // Bersihkan kolom teks doa saja setelah sukses mengirim
+                    document.getElementById('wishesText').value = '';
+                    
+                    // Muat ulang daftar ucapan agar langsung nampil real-time
+                    muatUcapanDariSheets();
+                } else {
+                    alert("Gagal mengirim ucapan, coba lagi nanti.");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Terjadi kesalahan koneksi saat mengirim ucapan.");
+            })
+            .finally(() => {
+                // Kembalikan tombol ke kondisi normal
+                if (btnKirim) {
+                    btnKirim.disabled = false;
+                    btnKirim.innerHTML = '<i class="form-icon fas fa-heart"></i> Kirim Ucapan';
+                }
+            });
+        }
+
+        // === 5. HELPER TEMPLATE KOTAK UCAPAN ESTETIK ===
+        function rakitKomponenUcapan(nama, teks, waktu) {
+            return `
+                <div class="wish-item" style="background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); display: flex; gap: 12px; border: 1px solid #f1ece1;">
+                    <div class="wish-avatar" style="width: 35px; height: 35px; background: #f4efe2; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--primary-color); flex-shrink: 0;">
+                        <i class="fas fa-user-heart" style="font-size: 0.9rem;"></i>
+                    </div>
+                    <div class="wish-content" style="flex-grow: 1;">
+                        <h5 style="font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px;">${nama}</h5>
+                        <p style="font-size: 0.85rem; color: #555; line-height: 1.5; margin-bottom: 6px; font-style: italic;">"${teks}"</p>
+                        <span class="wish-time" style="font-size: 0.7rem; color: #aaa; display: block;"><i class="far fa-clock"></i> ${waktu}</span>
+                    </div>
+                </div>
+            `;
+        }
+        </script>
 </body>
 </html>
